@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Lisonok — Разработка Discord/Telegram-ботов & Discord Nitro</title>
+  <meta name="description" content="Разработка Discord-ботов любой сложности под ключ. Интеграция с Telegram. Продажа Discord Nitro — 2 года, 100+ положительных отзывов." />
+  <meta name="author" content="Lisonok" />
+  <style>
+    :root{
+      --bg:#0f1724;
+      --card:#0b1220;
+      --accent:#6ee7b7;
+      --muted:#9aa4b2;
+      --glass: rgba(255,255,255,0.03);
+      --maxw:1100px;
+      --radius:12px;
+      font-family: Inter, "Segoe UI", Roboto, Arial, sans-serif;
+      color-scheme: dark;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      background: linear-gradient(180deg,#071023 0%, #071a2b 100%);
+      color:#e6eef6;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.45;
+    }
+    .container{max-width:var(--maxw);margin:0 auto;padding:28px;}
+    header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 0;}
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{
+      width:56px;height:56px;border-radius:10px;background:linear-gradient(135deg,var(--accent),#4dd3ff);
+      display:flex;align-items:center;justify-content:center;color:#042332;font-weight:700;font-size:20px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.6);
+    }
+    nav a{color:var(--muted);text-decoration:none;margin-left:18px;font-weight:600}
+    nav a:hover{color:var(--accent)}
+    .hero{
+      display:flex;gap:28px;align-items:center;padding:44px 0;
+      flex-wrap:wrap;
+    }
+    .hero-left{flex:1;min-width:260px}
+    .eyebrow{display:inline-block;background:var(--glass);padding:6px 10px;border-radius:999px;color:var(--accent);font-weight:700;font-size:13px}
+    h1{font-size:34px;margin:14px 0 8px}
+    p.lead{color:var(--muted);font-size:16px;margin:0 0 18px}
+    .cta{display:flex;gap:12px;flex-wrap:wrap}
+    .btn{
+      padding:12px 16px;border-radius:10px;border:0;cursor:pointer;font-weight:700;
+      background:linear-gradient(90deg,var(--accent),#4dd3ff);color:#022;box-shadow:0 8px 24px rgba(15,50,60,0.25)
+    }
+    .btn-ghost{background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--muted)}
+    .hero-right{width:420px;max-width:46%;min-width:260px}
+    .card{
+      background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border-radius:var(--radius);padding:18px;box-shadow:0 6px 30px rgba(2,6,23,0.6);
+    }
+    .services{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:26px 0}
+    .service{padding:14px;border-radius:12px;background:var(--card);box-shadow:inset 0 -1px 0 rgba(255,255,255,0.02)}
+    .badge{display:inline-block;padding:6px 10px;border-radius:999px;background:rgba(255,255,255,0.03);font-weight:700;color:var(--accent);font-size:13px}
+    .cols{display:grid;grid-template-columns:1fr 320px;gap:24px;margin-top:20px}
+    .portfolio-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px}
+    .case{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:10px;border-radius:10px}
+    footer{border-top:1px solid rgba(255,255,255,0.03);padding:20px 0;margin-top:40px;color:var(--muted);font-size:14px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap}
+    .testimonial{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:12px;border-radius:10px;margin-bottom:10px}
+    .kpi{display:flex;gap:14px;flex-wrap:wrap}
+    .kpi .item{background:var(--glass);padding:10px;border-radius:10px}
+    form input, form textarea{
+      width:100%;padding:10px;border-radius:8px;background:#071826;border:1px solid rgba(255,255,255,0.03);color:var(--muted);outline:none;margin-top:8px
+    }
+    form label{font-weight:700;font-size:13px;color:var(--muted)}
+    .small{font-size:13px;color:var(--muted)}
+    @media (max-width:900px){
+      .cols{grid-template-columns:1fr}
+      .hero-right{max-width:100%}
+      header{flex-direction:column;align-items:flex-start;gap:8px}
+      nav{width:100%;display:flex;gap:12px;flex-wrap:wrap}
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="logo">LS</div>
+        <div>
+          <div style="font-weight:800">Lisonok</div>
+          <div class="small">Разработка Discord & Telegram ботов • Продажа Discord Nitro</div>
+        </div>
+      </div>
+      <nav>
+        <a href="#services">Услуги</a>
+        <a href="#portfolio">Портфолио</a>
+        <a href="#reviews">Отзывы</a>
+        <a href="#contact">Контакты</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-left">
+          <div class="eyebrow">Под ключ • Надёжно • Быстро</div>
+          <h1>Я создаю Discord-ботов любой сложности и интегрирую их с Telegram</h1>
+          <p class="lead">
+            Более 2 лет опыта разработки ботов для сообществ и коммерческих проектов. Делаю автоматизацию
+            модерации, системы ролей, платежи, интеграции, игры, статистику, а также продаю Discord Nitro
+            — 100+ положительных отзывов подтверждают честную и стабильную работу.
+          </p>
+
+          <div class="cta">
+            <button class="btn" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Заказать проект</button>
+            <a class="btn-ghost" href="#portfolio">Посмотреть кейсы</a>
+          </div>
+
+          <div style="margin-top:18px" class="kpi">
+            <div class="item"><strong>2+</strong> года опыта</div>
+            <div class="item"><strong>100+</strong> положительных отзывов</div>
+            <div class="item"><strong>Любая сложность</strong> — от мини-бота до ERP-интеграции</div>
+          </div>
+        </div>
+
+        <div class="hero-right card">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+            <div>
+              <div style="font-weight:800">Услуги</div>
+              <div class="small">Выберите направление — получите решение под ключ</div>
+            </div>
+            <div style="text-align:right">
+              <div class="small">Связь</div>
+              <div style="font-weight:800">lisonok.dev@mail.ru</div>
+            </div>
+          </div>
+
+          <div class="services">
+            <div class="service">
+              <div style="font-weight:800">Discord-боты под ключ</div>
+              <div class="small" style="margin-top:8px">Модерация, XP/репутация, система ролей, автотемплейты, economy, голосовые модерации, кнопки, модалки, панели.</div>
+            </div>
+            <div class="service">
+              <div style="font-weight:800">Интеграция с Telegram</div>
+              <div class="small" style="margin-top:8px">Связь между платформами, webhook, синхронные нотификации, бот-менеджмент.</div>
+            </div>
+            <div class="service">
+              <div style="font-weight:800">Безопасность & надежность</div>
+              <div class="small" style="margin-top:8px">Логирование, резервирование данных, безопасная работа с токенами, инструкции по хостингу.</div>
+            </div>
+            <div class="service">
+              <div style="font-weight:800">Продажа Discord Nitro</div>
+              <div class="small" style="margin-top:8px">Официальные и проверенные подарки/гивы, 2 года продаж, 100+ отзывов и быстрая доставка.</div>
+            </div>
+          </div>
+
+          <div style="margin-top:8px;display:flex;gap:8px;justify-content:space-between;align-items:center">
+            <div class="small">Гарантия качества • Поддержка после сдачи</div>
+            <div class="badge">100+ отзывов</div>
+          </div>
+        </div>
+      </section>
+
+      <section id="services" class="card" style="margin-top:8px">
+        <h2>Что я предоставляю</h2>
+        <div style="margin-top:12px">
+          <ul>
+            <li><strong>Полный цикл разработки:</strong> анализ задачи → проект → реализация → тестирование → запуск → поддержка.</li>
+            <li><strong>Настройка хостинга и CI/CD:</strong> помощь с развёртыванием на VPS, Docker, либо настройка авто-деплоя.</li>
+            <li><strong>Документация и управление:</strong> README, инструкции для админов, панель управления (если нужно).</li>
+            <li><strong>Интеграции:</strong> платежи, OAuth, Google Sheets, базы данных (Postgres, SQLite), Telegram, REST и WebSocket.</li>
+            <li><strong>Продажа Discord Nitro:</strong> быстрая обработка заказов, подтверждённые отзывы, безопасные операции.</li>
+          </ul>
+        </div>
+      </section>
+
+      <div class="cols">
+        <section id="portfolio" class="card">
+          <h2>Портфолио / кейсы</h2>
+          <p class="small">Ниже — реальные проекты и примеры работ. По желанию могу предоставить демо и скриншоты.</p>
+
+          <div class="portfolio-grid" style="margin-top:12px">
+            <div class="case"><strong>Hotaru</strong><div class="small">Кастомный модерационный и utility-бот с продвинутыми логами и системой апелляций.</div></div>
+            <div class="case"><strong>LunaShop</strong><div class="small">Бот-магазин с оплатой, выдачей ролей и интеграцией с платежным шлюзом.</div></div>
+            <div class="case"><strong>FlixShop</strong><div class="small">Система магазинов и подписок для сообщества с автоматической выдачей привилегий.</div></div>
+            <div class="case"><strong>Сплетницы</strong><div class="small">Социальный бот для сообщества: реакции, голосования, мини-игры и система рангов.</div></div>
+            <div class="case"><strong>Telegram ↔ Discord мост</strong><div class="small">Двусторонняя синхронизация сообщений и уведомлений (по запросу реализовано для нескольких клиентов).</div></div>
+            <div class="case"><strong>Платёжная интеграция</strong><div class="small">Покупка ролей, подписки, вебхуки, выдача по оплате.</div></div>
+          </div>
+        </section>
+
+        <aside class="card">
+          <h3>Почему выбирают меня</h3>
+          <ul class="small">
+            <li><strong>Опыт:</strong> реальная практика и сотни выполненных задач.</li>
+            <li><strong>Прозрачность:</strong> оцениваю сроки и показываю прогресс.</li>
+            <li><strong>Поддержка:</strong> баг-фиксы и помощь после сдачи.</li>
+            <li><strong>Гарантии:</strong> исправляю проблемы в рамках оговорённого SLA.</li>
+          </ul>
+
+          <div style="margin-top:14px">
+            <h4 style="margin:0 0 8px">Контакты</h4>
+            <div class="small">Discord: <strong>lisonok_5</strong></div>
+            <div class="small">Telegram: <a href="https://t.me/Lisonochek_5" target="_blank" style="color:var(--accent);text-decoration:none">https://t.me/Lisonochek_5</a></div>
+            <div class="small" style="margin-top:8px">Email: <strong>lisonok.dev@mail.ru</strong></div>
+
+            <div style="margin-top:12px">
+              <h4 style="margin:0 0 8px">Отзывы</h4>
+              <div id="reviews" class="testimonial">
+                «Отличная работа: быстро, надёжно, всё как договаривались. Рекомендую!» — Клиент A
+              </div>
+              <div class="testimonial">
+                «Интеграция с Telegram спасла наш саппорт. 10/10» — Клиент B
+              </div>
+
+              <div style="margin-top:10px">
+                <div class="small">И многое другое — более <strong>100+</strong> положительных отзывов за 2 года.</div>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </div>
+
+      <section class="card" id="contact" style="margin-top:18px">
+        <h2>Связаться / заказать</h2>
+        <p class="small">Опишите задачу — я отвечу с оценкой и примерным планом работ.</p>
+
+        <form id="contactForm" onsubmit="return handleSubmit(event)" style="display:grid;gap:10px;margin-top:12px">
+          <label>
+            Ваше имя
+            <input type="text" id="name" placeholder="Имя или ник" required />
+          </label>
+          <label>
+            Контакт (email или Telegram)
+            <input type="text" id="contactInput" placeholder="email@example.com или @username" required />
+          </label>
+          <label>
+            Коротко о задаче
+            <textarea id="message" rows="5" placeholder="Что нужно: функционал, сроки, примерный бюджет" required></textarea>
+          </label>
+
+          <div style="display:flex;gap:10px;align-items:center">
+            <button class="btn" type="submit">Отправить заявку</button>
+            <button class="btn-ghost" type="button" onclick="copyEmail()">Скопировать email</button>
+            <div class="small" id="formStatus" style="margin-left:auto"></div>
+          </div>
+          <div class="small">Или напишите напрямую: <strong>lisonok.dev@mail.ru</strong></div>
+        </form>
+      </section>
+
+    </main>
+
+    <footer>
+      <div>© <span id="year"></span> Lisonok • Разработка ботов • Продажа Discord Nitro</div>
+      <div class="small">Сделано с вниманием к качеству. <a href="#contact" style="color:var(--accent);text-decoration:none">Связаться</a></div>
+    </footer>
+  </div>
+
+  <script>
+    // Replace demo email: update this value in HTML if you want a different contact
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    function copyEmail(){
+      navigator.clipboard?.writeText('lisonok.dev@mail.ru').then(()=> {
+        alert('Email скопирован в буфер обмена');
+      }).catch(()=>alert('Не удалось скопировать. Скопируйте вручную: lisonok.dev@mail.ru'));
+    }
+
+    function handleSubmit(e){
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const contact = document.getElementById('contactInput').value.trim();
+      const message = document.getElementById('message').value.trim();
+      if(!name || !contact || !message){ alert('Заполните все поля'); return false; }
+
+      // Вариант без бекенда: сформируем mailto-ссылку
+      const subject = encodeURIComponent('Заявка на разработку бота от ' + name);
+      const body = encodeURIComponent(
+        'Имя/ник: ' + name + '\\n' +
+        'Контакт: ' + contact + '\\n\\n' +
+        'Задача:\\n' + message
+      );
+      const mailto = 'mailto:lisonok.dev@mail.ru?subject=' + subject + '&body=' + body;
+      // Попытка открыть почтовый клиент пользователя
+      window.location.href = mailto;
+
+      // Показываем статус
+      const status = document.getElementById('formStatus');
+      status.textContent = 'Открываю почтовый клиент...';
+      setTimeout(()=>status.textContent = '', 4000);
+      return false;
+    }
+  </script>
+</body>
+</html>
